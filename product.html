@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Details | Velora</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./assets/css/style.css">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <a href="index.html" class="logo">Velora</a>
+
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+    </ul>
+
+    <div class="nav-icons" onclick="window.location.href='cart.html'" style="cursor:pointer">
+        <span>👜 (<span id="bag-count">0</span>)</span>
+    </div>
+</nav>
+
+<div class="product-page" id="product-detail"></div>
+
+<footer class="footer">
+    <div class="footer-container">
+        <div>
+            <h3 style="font-family:'Playfair Display'; color:var(--gold); margin-bottom:15px; font-size: 24px;">Velora</h3>
+            <p style="font-size:14px; opacity:0.7; max-width:300px; line-height:1.8;">Heritage sarees handcrafted with elegance and tradition for the modern woman.</p>
+        </div>
+        
+        <div style="margin-left:auto;">
+            <h4 style="margin-bottom:15px; font-weight:600; font-size:16px; text-transform:uppercase; letter-spacing:1px;">Explore</h4>
+            <ul style="list-style:none;">
+                <li style="margin-bottom:10px;"><a href="index.html" style="text-decoration:none; color:inherit; font-size:14px; opacity:0.8; transition:0.3s;">Home</a></li>
+                <li style="margin-bottom:10px;"><a href="shop.html" style="text-decoration:none; color:inherit; font-size:14px; opacity:0.8; transition:0.3s;">Shop Collection</a></li>
+                <li style="margin-bottom:10px;"><a href="about.html" style="text-decoration:none; color:inherit; font-size:14px; opacity:0.8; transition:0.3s;">About Us</a></li>
+                <li style="margin-bottom:10px;"><a href="contact.html" style="text-decoration:none; color:inherit; font-size:14px; opacity:0.8; transition:0.3s;">Contact Us</a></li>
+            </ul>
+        </div>
+        
+        <div style="margin-left: 100px;">
+            <h4 style="margin-bottom:15px; font-weight:600; font-size:16px; text-transform:uppercase; letter-spacing:1px;">Contact</h4>
+            <p style="font-size:14px; opacity:0.7; margin-bottom:8px;">velora@gmail.com</p>
+            <p style="font-size:14px; opacity:0.7;">+91 9876543210</p>
+        </div>
+    </div>
+    
+    <div style="text-align:center; margin-top:80px; padding-top:20px; border-top:1px solid #eee; font-size:12px; opacity:0.5; letter-spacing:1px;">
+        &copy; 2026 VELORA. HERITAGE . TRADITION . ELEGANCE.
+    </div>
+</footer>
+
+<script src="./data/products.js"></script>
+<script src="./assets/js/cart.js"></script>
+
+<script>
+const id = localStorage.getItem("productId") || 1;
+const product = products.find(p => p.id == id);
+
+if (product) {
+    document.getElementById("product-detail").innerHTML = `
+    <div class="product-image-container">
+        <img src="./assets/images/products/${product.image}" alt="${product.name}">
+    </div>
+    <div class="product-info">
+        <h1>${product.name}</h1>
+        <span class="price">₹${product.price ? product.price.toLocaleString() : "Contact for Price"}</span>
+        <p>This exquisite heirloom piece is handcrafted with timeless tradition. Featuring refined motifs and the finest hand-woven silk, it is designed for lasting quality and a heritage drape that defines elegance.</p>
+        
+        <button class="btn btn-large" style="width:100%; margin:0; padding:18px;" onclick="addToCart('${product.name}',${product.price})">Add to Shopping Bag</button>
+        
+        <ul>
+            <li>✓ 100% Authentic Handloom Guarantee</li>
+            <li>✓ 7-Day Easy Returns Policy</li>
+            <li>✓ Worldwide Express Shipping Available</li>
+            <li>✓ Signature Silk Authenticity Certified</li>
+        </ul>
+    </div>`;
+} else {
+    document.getElementById("product-detail").innerHTML = "<h2 style='padding: 150px;'>Product Not Found</h2>";
+}
+</script>
+
+</body>
+</html>

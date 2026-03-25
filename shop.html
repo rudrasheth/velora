@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop Collection | Velora Heritage</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./assets/css/style.css">
+<style>
+.shop-filters {
+    padding: 30px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+    background: #fdfbf7;
+}
+
+select {
+    padding: 12px 20px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background: #fff;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.benefits-strip {
+    background: #fff;
+    padding: 40px 60px;
+    display: flex;
+    justify-content: space-around;
+    border-bottom: 1px solid #eee;
+}
+
+.benefit-item { text-align: center; }
+.benefit-item h4 { font-family: 'Playfair Display'; margin-bottom: 5px; }
+.benefit-item p { font-size: 12px; opacity: 0.6; }
+
+.grid { padding: 60px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; }
+
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <a href="index.html" class="logo">Velora</a>
+
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+    </ul>
+
+    <div class="nav-icons" onclick="window.location.href='cart.html'" style="cursor:pointer">
+        <span>👜 (<span id="bag-count">0</span>)</span>
+    </div>
+</nav>
+
+<section class="page-header" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('./assets/images/products/s1.jpg.jpg')">
+    <h1>Our Exquisite Collection</h1>
+    <p style="color:#fff; opacity:0.8; margin-top:10px;">Handcrafted Heritage for Every Occasion</p>
+</section>
+
+<div class="shop-filters">
+    <div>
+        <span style="font-size:14px; opacity:0.6; margin-right:10px;">Filter:</span>
+        <select onchange="filterProducts(this.value)">
+            <option value="all">Every Shade & Weave</option>
+            <option value="silk">Pure Silks Only</option>
+            <option value="bridal">Bridal Heirlooms</option>
+            <option value="festive">Festive Picks</option>
+        </select>
+    </div>
+    
+    <div>
+        <span style="font-size:14px; opacity:0.6; margin-right:10px;">Order:</span>
+        <select onchange="sortProducts(this.value)">
+            <option value="default">As Featured</option>
+            <option value="low">Price: Light to Heavy</option>
+            <option value="high">Price: Heavy to Light</option>
+        </select>
+    </div>
+</div>
+
+<div class="grid" id="product-list">
+</div>
+
+<footer class="footer">
+    <div class="footer-container">
+        <div>
+            <h3 style="font-family:'Playfair Display'; color:var(--gold); margin-bottom:15px; font-size: 24px;">Velora</h3>
+            <p style="font-size:14px; opacity:0.7; max-width:300px; line-height:1.8;">Heritage sarees handcrafted with elegance and tradition for the modern woman.</p>
+        </div>
+        
+        <div style="margin-left:auto;">
+            <h4 style="margin-bottom:15px; font-weight:600; font-size:16px; text-transform:uppercase; letter-spacing:1px;">Explore</h4>
+            <ul style="list-style:none;">
+                <li style="margin-bottom:10px;"><a href="index.html" style="text-decoration:none; color:inherit; font-size:14px; opacity:0.8; transition:0.3s;">Home</a></li>
+                <li style="margin-bottom:10px;"><a href="shop.html" style="text-decoration:none; color:inherit; font-size:14px; opacity:0.8; transition:0.3s;">Shop Collection</a></li>
+                <li style="margin-bottom:10px;"><a href="about.html" style="text-decoration:none; color:inherit; font-size:14px; opacity:0.8; transition:0.3s;">About Us</a></li>
+                <li style="margin-bottom:10px;"><a href="contact.html" style="text-decoration:none; color:inherit; font-size:14px; opacity:0.8; transition:0.3s;">Contact Us</a></li>
+            </ul>
+        </div>
+        
+        <div style="margin-left: 100px;">
+            <h4 style="margin-bottom:15px; font-weight:600; font-size:16px; text-transform:uppercase; letter-spacing:1px;">Contact</h4>
+            <p style="font-size:14px; opacity:0.7; margin-bottom:8px;">velora@gmail.com</p>
+            <p style="font-size:14px; opacity:0.7;">+91 9876543210</p>
+        </div>
+    </div>
+    
+    <div style="text-align:center; margin-top:80px; padding-top:20px; border-top:1px solid #eee; font-size:12px; opacity:0.5; letter-spacing:1px;">
+        &copy; 2026 VELORA. HERITAGE . TRADITION . ELEGANCE.
+    </div>
+</footer>
+
+<script src="./data/products.js"></script>
+<script src="./assets/js/shop.js"></script>
+<script src="./assets/js/cart.js"></script>
+
+</body>
+</html>

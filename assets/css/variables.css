@@ -1,0 +1,22 @@
+:root {
+
+    /* COLORS */
+    --bg-main: #0f0a07;
+    --bg-soft: #1a120d;
+    --text-main: #f3e8dc;
+    --text-muted: #cbbfb0;
+    --gold: #caa85c;
+    --gold-light: #e0b95c;
+
+    /* SPACING */
+    --padding-lg: 80px;
+    --padding-md: 40px;
+    --padding-sm: 20px;
+
+    /* FONT */
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Poppins', sans-serif;
+
+    /* TRANSITION */
+    --transition: 0.3s ease;
+}

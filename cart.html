@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shopping Bag | Velora</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./assets/css/style.css">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <a href="index.html" class="logo">Velora</a>
+
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+    </ul>
+
+    <div class="nav-icons" onclick="window.location.href='cart.html'" style="cursor:pointer">
+        <span>👜 (<span id="bag-count">0</span>)</span>
+    </div>
+</nav>
+
+<section style="padding: 120px 60px; min-height: 60vh;">
+    <h2 style="font-family:'Playfair Display'; font-size:48px; border-bottom:1px solid #eee; padding-bottom:20px; margin-bottom:40px;">Your Shopping Bag</h2>
+
+    <div style="display:flex; gap:60px;">
+        <div id="cart-items" style="flex:2;">
+        </div>
+
+        <div style="flex:1; background:#fdf7ed; padding:40px; border-radius:8px; height:fit-content; border:1px solid var(--border);">
+            <h3 style="margin-bottom:20px; font-family:'Playfair Display'; border-bottom:1px solid #ddd; padding-bottom:10px;">Order Summary</h3>
+            <div id="summary" style="margin-bottom:30px;">
+                <p style="display:flex; justify-content:space-between; margin-bottom:10px;"><span>Subtotal</span> <b id="subtotal">₹ 0</b></p>
+                <p style="display:flex; justify-content:space-between; margin-bottom:10px;"><span>Shipping</span> <b style="color:green;">FREE</b></p>
+            </div>
+            <button class="btn" style="width:100%; margin:0; padding:15px;" onclick="alert('Proceeding to Payments...')">Proceed to Checkout</button>
+            <p style="font-size:12px; opacity:0.6; text-align:center; margin-top:20px;">Shipping & Taxes calculated at checkout</p>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="footer-container">
+        <div>
+            <h3 style="font-family:'Playfair Display'; color:var(--gold); margin-bottom:15px; font-size: 24px;">Velora</h3>
+            <p style="font-size:14px; opacity:0.7; max-width:300px; line-height:1.8;">Heritage sarees handcrafted with elegance and tradition for the modern woman.</p>
+        </div>
+        
+        <div style="margin-left:auto;">
+            <h4 style="margin-bottom:15px; font-weight:600; font-size:16px; text-transform:uppercase; letter-spacing:1px;">Explore</h4>
+            <ul style="list-style:none;">
+                <li style="margin-bottom:10px;"><a href="index.html" style="text-decoration:none; color:inherit; font-size:14px; opacity:0.8; transition:0.3s;">Home</a></li>
+                <li style="margin-bottom:10px;"><a href="shop.html" style="text-decoration:none; color:inherit; font-size:14px; opacity:0.8; transition:0.3s;">Shop Collection</a></li>
+                <li style="margin-bottom:10px;"><a href="about.html" style="text-decoration:none; color:inherit; font-size:14px; opacity:0.8; transition:0.3s;">About Us</a></li>
+                <li style="margin-bottom:10px;"><a href="contact.html" style="text-decoration:none; color:inherit; font-size:14px; opacity:0.8; transition:0.3s;">Contact Us</a></li>
+            </ul>
+        </div>
+        
+        <div style="margin-left: 100px;">
+            <h4 style="margin-bottom:15px; font-weight:600; font-size:16px; text-transform:uppercase; letter-spacing:1px;">Contact</h4>
+            <p style="font-size:14px; opacity:0.7; margin-bottom:8px;">velora@gmail.com</p>
+            <p style="font-size:14px; opacity:0.7;">+91 9876543210</p>
+        </div>
+    </div>
+    
+    <div style="text-align:center; margin-top:80px; padding-top:20px; border-top:1px solid #eee; font-size:12px; opacity:0.5; letter-spacing:1px;">
+        &copy; 2026 VELORA. HERITAGE . TRADITION . ELEGANCE.
+    </div>
+</footer>
+
+<script>
+    function renderCart() {
+        const cart = JSON.parse(localStorage.getItem('cart')) || [];
+        const container = document.getElementById("cart-items");
+        let subtotal = 0;
+
+        if(cart.length === 0) {
+            container.innerHTML = "<h3>Your bag is currently empty.</h3><br><a href='shop.html' class='btn'>Explore Shop</a>";
+            document.getElementById("subtotal").innerText = "₹ 0";
+            return;
+        }
+
+        container.innerHTML = "";
+        cart.forEach((item, index) => {
+            subtotal += item.price;
+            container.innerHTML += `
+            <div style="display:flex; gap:30px; border-bottom:1px solid #eee; padding-bottom:30px; margin-bottom:30px; align-items:center;">
+                <div style="background:#eee; width:100px; height:130px; display:flex; align-items:center; justify-content:center; border-radius:4px; font-size:24px;">👜</div>
+                <div style="flex:1;">
+                    <h4 style="font-family:'Playfair Display'; font-size:22px; font-weight:500; margin-bottom:5px;">${item.name}</h4>
+                    <p style="opacity:0.6; font-size:14px; margin-bottom:10px;">Heritage Signature Edition</p>
+                    <button onclick="removeItem(${index})" style="background:none; color:#999; border:none; cursor:pointer; font-size:13px; text-decoration:underline;">Remove Image Item</button>
+                </div>
+                <div style="font-size:18px;"><b>₹${item.price.toLocaleString()}</b></div>
+            </div>`;
+        });
+
+        document.getElementById("subtotal").innerText = `₹ ${subtotal.toLocaleString()}`;
+        document.getElementById('bag-count').innerText = cart.length;
+    }
+
+    function removeItem(index) {
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        cart.splice(index, 1);
+        localStorage.setItem('cart', JSON.stringify(cart));
+        renderCart();
+    }
+
+    renderCart();
+
+    document.addEventListener("DOMContentLoaded", () => {
+         const cart = JSON.parse(localStorage.getItem('cart')) || [];
+         const count = document.getElementById('bag-count');
+         if(count) count.innerText = cart.length;
+    });
+</script>
+
+</body>
+</html>

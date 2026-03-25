@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us | Velora Heritage</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./assets/css/style.css">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <a href="index.html" class="logo">Velora</a>
+
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+    </ul>
+
+    <div class="nav-icons" onclick="window.location.href='cart.html'" style="cursor:pointer">
+        <span>👜 (<span id="bag-count">0</span>)</span>
+    </div>
+</nav>
+
+<section class="page-header" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('./assets/images/products/s2.jpg.jpg')">
+    <h1>Get in Touch</h1>
+</section>
+
+<section class="contact-container" style="display:flex; gap:60px;">
+    <div style="flex:2;">
+        <h2 style="font-family:'Playfair Display'; font-size:36px; margin-bottom:10px;">Send us a Message</h2>
+        <p style="opacity:0.6; margin-bottom:30px;">Our team is here to help you find the perfect heritage piece.</p>
+        <input placeholder="Your Name">
+        <input placeholder="Email Address">
+        <textarea placeholder="How can we help you?" style="height:150px;"></textarea>
+        <button class="btn" style="width:100%; margin:0;">Send Message</button>
+    </div>
+    
+    <div style="flex:1; background:#fdf7ed; padding:40px; border-radius:8px;">
+        <h2 style="font-family:'Playfair Display'; font-size:28px; margin-bottom:15px;">Experience Studio</h2>
+        <p style="margin-bottom:20px;">123 Silk Lane, Heritage Square,<br>Fort, Mumbai - 400001, India</p>
+        <p style="font-weight:bold;">Email:</p>
+        <p style="margin-bottom:20px;">velora@gmail.com</p>
+        <p style="font-weight:bold;">Phone:</p>
+        <p>+91 98765 43210</p>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="footer-container">
+        <div>
+            <h3 style="font-family:'Playfair Display'; color:var(--gold); margin-bottom:15px; font-size: 24px;">Velora</h3>
+            <p style="font-size:14px; opacity:0.7; max-width:300px; line-height:1.8;">Heritage sarees handcrafted with elegance and tradition for the modern woman.</p>
+        </div>
+        
+        <div style="margin-left:auto;">
+            <h4 style="margin-bottom:15px; font-weight:600; font-size:16px; text-transform:uppercase; letter-spacing:1px;">Explore</h4>
+            <ul style="list-style:none;">
+                <li style="margin-bottom:10px;"><a href="index.html" style="text-decoration:none; color:inherit; font-size:14px; opacity:0.8; transition:0.3s;">Home</a></li>
+                <li style="margin-bottom:10px;"><a href="shop.html" style="text-decoration:none; color:inherit; font-size:14px; opacity:0.8; transition:0.3s;">Shop Collection</a></li>
+                <li style="margin-bottom:10px;"><a href="about.html" style="text-decoration:none; color:inherit; font-size:14px; opacity:0.8; transition:0.3s;">About Us</a></li>
+                <li style="margin-bottom:10px;"><a href="contact.html" style="text-decoration:none; color:inherit; font-size:14px; opacity:0.8; transition:0.3s;">Contact Us</a></li>
+            </ul>
+        </div>
+        
+        <div style="margin-left: 100px;">
+            <h4 style="margin-bottom:15px; font-weight:600; font-size:16px; text-transform:uppercase; letter-spacing:1px;">Contact</h4>
+            <p style="font-size:14px; opacity:0.7; margin-bottom:8px;">velora@gmail.com</p>
+            <p style="font-size:14px; opacity:0.7;">+91 9876543210</p>
+        </div>
+    </div>
+    
+    <div style="text-align:center; margin-top:80px; padding-top:20px; border-top:1px solid #eee; font-size:12px; opacity:0.5; letter-spacing:1px;">
+        &copy; 2026 VELORA. HERITAGE . TRADITION . ELEGANCE.
+    </div>
+</footer>
+
+<script src="./assets/js/cart.js"></script>
+
+</body>
+</html>
